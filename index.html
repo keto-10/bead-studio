@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>피요테 비즈 드래프팅 스튜디오</title>
+    <title>비즈 도안 제작</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -298,14 +298,15 @@
                 ctx.textAlign='right';
                 for(let r=0;r<state.rows;r++)ctx.fillText(r+1,padLeft-8*state.zoom,padTop+r*stepY+beadH/2);
                 if(state.currentShape==='omamori-double'){
-                    const foldY=padTop+(state.isRotated180?30:31)*stepY-gapY/2;
+                    const foldRow = state.isRotated180 ? 30.5 : 31;
+                    const foldY=padTop+foldRow*stepY-gapY/2;
                     ctx.save();ctx.setLineDash([4*state.zoom,3*state.zoom]);ctx.strokeStyle='rgba(239,68,68,0.85)';ctx.lineWidth=Math.max(1.5,1.5*state.zoom);
                     ctx.beginPath();ctx.moveTo(padLeft-3*state.zoom,foldY);ctx.lineTo(padLeft+state.cols*stepX+34*state.zoom,foldY);ctx.stroke();ctx.restore();
                 }
             }
 
             if(state.currentShape==='omamori-double'){
-                const z=state.zoom,foldY=padTop+(state.isRotated180?30:31)*stepY-gapY/2,lx=padLeft+state.cols*stepX+18*z;
+                const z=state.zoom,foldRow=state.isRotated180?30.5:31,foldY=padTop+foldRow*stepY-gapY/2,lx=padLeft+state.cols*stepX+18*z;
                 const drawLabel=(text,y,isFront)=>{
                     ctx.fillStyle=isFront?'#FEF2F2':'#F4F4F5';
                     drawRoundedRect(ctx,lx-15*z,y-8*z,30*z,16*z,4*z);ctx.fill();
